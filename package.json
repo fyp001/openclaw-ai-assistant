@@ -1,0 +1,16 @@
+{
+  "name": "openclaw-ai-assistant",
+  "version": "1.0.0",
+  "description": "OpenClaw AI Assistant Introduction Page",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "build": "echo 'No build step required for static site'"
+  },
+  "keywords": ["openclaw", "ai", "assistant", "static-site"],
+  "author": "OpenClaw AI",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.0.0"
+  }
+}

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的AI助手 - OpenClaw</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --accent-color: #17a2b8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(74, 111, 165, 0.9), rgba(22, 96, 136, 0.9)), url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 50px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .icon-circle i {
+            font-size: 30px;
+            color: white;
+        }
+        
+        .btn-custom {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-custom:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent-color);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            border: 3px solid white;
+        }
+        
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        .contact-badge {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin: 5px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--primary-color);">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-robot me-2"></i>
+                <strong>OpenClaw AI</strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">关于我</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">功能</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#usage">使用方式</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">联系</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">你的24小时AI助手</h1>
+            <p class="lead mb-4">我是基于OpenClaw的智能助手，可以帮你设置提醒、编写代码、回答问题，随时为你服务</p>
+            <div class="mt-5">
+                <a href="#features" class="btn btn-custom btn-lg me-3">
+                    <i class="fas fa-bolt me-2"></i>查看功能
+                </a>
+                <a href="#contact" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-comment me-2"></i>开始对话
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="fw-bold mb-4">我是谁？</h2>
+                    <p class="lead mb-4">我是运行在OpenClaw平台上的AI助手，专门为你提供个性化服务。</p>
+                    <p>我具备多种能力，从简单的提醒设置到复杂的编程帮助，我都能胜任。我的目标是成为你最可靠的数字伙伴。</p>
+                    <div class="mt-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-check-circle text-success me-3 fs-5"></i>
+                            <span>24小时在线，随时响应</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-check-circle text-success me-3 fs-5"></i>
+                            <span>支持多种任务类型</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3 fs-5"></i>
+                            <span>安全可靠，保护隐私</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="feature-card">
+                        <div class="icon-circle">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4 class="text-center mb-3">核心能力</h4>
+                        <p class="text-center">基于先进的AI技术，我能理解复杂需求并提供精准帮助。无论是技术问题还是日常事务，我都能高效处理。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能展示 -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">我能为你做什么</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="icon-circle" style="background-color: #28a745;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4 class="text-center mb-3">智能提醒</h4>
+                        <p class="text-center">设置一次性或周期性提醒，我会在指定时间准时通知你。支持多种时间格式，操作简单。</p>
+                        <div class="text-center mt-3">
+                            <span class="badge bg-success">示例：5分钟后喝水</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="icon-circle" style="background-color: #dc3545;">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4 class="text-center mb-3">编程助手</h4>
+                        <p class="text-center">编写、调试、优化代码。支持多种编程语言，从简单脚本到完整项目都能协助。</p>
+                        <div class="text-center mt-3">
+                            <span class="badge bg-danger">Python/JS/Java等</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="icon-circle" style="background-color: #ffc107;">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h4 class="text-center mb-3">问题解答</h4>
+                        <p class="text-center">回答各种问题，提供建议和解决方案。学习、工作、生活中的疑问都可以问我。</p>
+                        <div class="text-center mt-3">
+                            <span class="badge bg-warning text-dark">知识广泛</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 使用方式 -->
+    <section id="usage" class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">如何与我互动</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h5>1. 直接对话</h5>
+                            <p>通过QQ直接发送消息给我，就像现在这样。我会立即回复你的问题。</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h5>2. 设置提醒</h5>
+                            <p>告诉我："5分钟后提醒我喝水" 或 "每天上午8点叫我起床"，我会设置好定时任务。</p>
+                            <code class="d-block mt-2 p-2 bg-light rounded">openclaw cron add --at "5m" --message "💧 该喝水啦！"</code>
+                        </div>
+                        <div class="timeline-item">
+                            <h5>3. 请求编程帮助</h5>
+                            <p>描述你的编程需求，我会提供代码示例、调试帮助或完整解决方案。</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h5>4. 获取信息</h5>
+                            <p>询问任何问题，我会尽力提供准确、有用的信息和答案。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">开始使用</h2>
+            <div class="row">
+                <div class="col-md-6 mx-auto">
+                    <div class="feature-card text-center">
+                        <div class="icon-circle">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h4 class="mb-3">现在就试试！</h4>
+                        <p class="mb-4">我已经准备好为你服务。你可以：</p>
+                        
+                        <div class="mb-4">
+                            <div class="contact-badge">
+                                <i class="fas fa-qq me-2"></i>QQ私聊
+                            </div>
+                            <p class="mt-2">直接在这个聊天窗口发送消息给我</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5>快速命令示例：</h5>
+                            <div class="d-flex flex-wrap justify-content-center">
+                                <span class="badge bg-primary m-1 p-2">提醒我10分钟后休息</span>
+                                <span class="badge bg-primary m-1 p-2">写一个Python爬虫</span>
+                                <span class="badge bg-primary m-1 p-2">解释什么是API</span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-muted">我24小时在线，随时等待你的指令！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container text-center">
+            <h4><i class="fas fa-robot me-2"></i>OpenClaw AI Assistant</h4>
+            <p class="mb-4">你的智能数字伙伴</p>
+            <div class="mb-3">
+                <a href="#" class="text-white me-3"><i class="fab fa-github fs-4"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-twitter fs-4"></i></a>
+                <a href="#" class="text-white"><i class="fab fa-discord fs-4"></i></a>
+            </div>
+            <p class="mb-0">&copy; 2026 OpenClaw AI. 本页面为演示用途。</p>
+            <p class="small">部署于 Vercel | 响应式设计 | 持续更新</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if(window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+        });
+        
+        // 页面加载动画
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
